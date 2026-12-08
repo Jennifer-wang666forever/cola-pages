@@ -38,5 +38,12 @@
     <p class="listen-error" id="listen-error" role="status" hidden></p>
     <audio id="listen-audio" preload="auto"></audio>
   </main>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {});
+    });
+  }
+  </script>
 </body>
 </html>

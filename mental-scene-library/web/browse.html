@@ -51,5 +51,12 @@
       <a id="download" class="download" download>Save card PNG</a>
     </div>
   </dialog>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {});
+    });
+  }
+  </script>
 </body>
 </html>

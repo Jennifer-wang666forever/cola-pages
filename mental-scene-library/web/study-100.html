@@ -354,5 +354,12 @@ const start = deck.findIndex((card) => "#" + card.id === location.hash);
 showScene(Math.max(0, start));
 
 </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {});
+    });
+  }
+  </script>
 </body>
 </html>

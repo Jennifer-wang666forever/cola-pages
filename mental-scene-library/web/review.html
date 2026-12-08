@@ -8,5 +8,12 @@
 </head>
 <body>
   <p><a href="listen.html#review">Open the review cards</a></p>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {});
+    });
+  }
+  </script>
 </body>
 </html>
