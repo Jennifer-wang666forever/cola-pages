@@ -242,18 +242,7 @@ select { border: 1px solid var(--line); padding: .4rem; border-radius: 8px; back
   .home-hero::before { width: 90%; }
 }
 
-  
-
-@media (max-width: 560px) {
-  .header-inner { padding: .55rem 12px; gap: .35rem; }
-  .brand { min-width: 0; flex: 0 1 auto; overflow: hidden; white-space: nowrap; font-size: .92rem; }
-  .brand-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
-  .brand-mark { font-size: 1.5rem; flex: 0 0 auto; }
-  .nav-links { flex: 0 0 auto; font-size: .8rem; gap: .45rem; }
-  .archive-link { min-width: 30px; min-height: 30px; }
-  .hide-sm { display: none; }
-}
-</style>
+  </style>
   <script src="catalog.js?v=2" defer></script>
   <script src="journey-photos.js?v=2" defer></script>
   <script src="homepage-photos.js" defer></script>
@@ -262,9 +251,9 @@ select { border: 1px solid var(--line); padding: .4rem; border-radius: 8px; back
 <body>
   <header class="site-header">
     <nav class="header-inner" aria-label="Main">
-      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">❧</span><span class="brand-text">Mental Scene Library</span></a>
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">❧</span> Mental Scene Library</a>
       <div class="nav-links">
-        <a href="#journey"><span class="hide-sm">My </span>Journey</a>
+        <a href="#journey">My Journey</a>
         <a class="archive-link" href="#archive" aria-label="Learning archive and settings" title="Learning archive and settings">⚙</a>
       </div>
     </nav>
