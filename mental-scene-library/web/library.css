@@ -232,3 +232,12 @@ select { border: 1px solid var(--line); padding: .4rem; border-radius: 8px; back
   .home-hero > img, .home-body .collection-tile img, .home-features .feature img { object-position: var(--crop-mobile, 50% 50%); }
   .home-hero::before { width: 90%; }
 }
+
+/* 小屏导航不溢出（2026-12-08 手机实测 "My Journey" 被切） */
+@media (max-width: 560px) {
+  .header-inner { padding: .55rem 13px; gap: .45rem; }
+  .brand { font-size: .94rem; gap: .35rem; }
+  .brand-mark { font-size: 1.55rem; }
+  .nav-links { font-size: .8rem; gap: .5rem; }
+  .archive-link { min-width: 31px; min-height: 31px; }
+}

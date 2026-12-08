@@ -242,7 +242,16 @@ select { border: 1px solid var(--line); padding: .4rem; border-radius: 8px; back
   .home-hero::before { width: 90%; }
 }
 
-  </style>
+  
+/* 小屏导航不溢出（2026-12-08 手机实测 "My Journey" 被切） */
+@media (max-width: 560px) {
+  .header-inner { padding: .55rem 13px; gap: .45rem; }
+  .brand { font-size: .94rem; gap: .35rem; }
+  .brand-mark { font-size: 1.55rem; }
+  .nav-links { font-size: .8rem; gap: .5rem; }
+  .archive-link { min-width: 31px; min-height: 31px; }
+}
+</style>
   <script src="catalog.js?v=2" defer></script>
   <script src="journey-photos.js?v=2" defer></script>
   <script src="homepage-photos.js" defer></script>
