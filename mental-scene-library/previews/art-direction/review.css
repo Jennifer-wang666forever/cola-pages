@@ -1,0 +1,77 @@
+:root { color-scheme:light; --ink:#372921; --paper:#fcf7ef; --muted:#685d4e; --olive:#566440; --line:#e9dfcf; --serif:Georgia,"Songti SC",serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 system-ui,sans-serif; }
+[hidden] { display:none!important; }
+.review-shell { width:min(calc(100% - 32px),1240px); margin-inline:auto; }
+.review-header { border-bottom:1px solid var(--line); padding:2.2rem 0 1.3rem; background:#f3ebdf; }
+.project { color:var(--olive); font:1rem var(--serif); }
+h1,h2,p { margin:0; }
+h1 { font:600 clamp(1.8rem,4vw,3rem)/1.2 var(--serif); margin-block:.28rem .65rem; }
+h2 { font:600 clamp(1.3rem,2.5vw,1.75rem)/1.25 var(--serif); }
+.intro,.review-note { color:var(--muted); }
+.review-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+.view-options { display:flex; }
+button { cursor:pointer; padding:.43rem .78rem; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink); font:inherit; }
+button[aria-pressed=true] { background:var(--olive); color:white; }
+button:focus-visible,a:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
+#selection-status { color:var(--olive); }
+.review-group { border-bottom:1px solid var(--line); padding:1.5rem 0 1.7rem; }
+.group-heading { display:flex; align-items:start; justify-content:space-between; gap:.65rem; margin-bottom:.85rem; }
+.review-note { margin-top:.25rem; font-size:.9rem; }
+.candidate-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+.candidate { min-width:0; margin:0; border-radius:12px; background:#fffdf7; border:1px solid var(--line); overflow:hidden; }
+.candidate.chosen { box-shadow:0 0 0 2px var(--olive); }
+.candidate figcaption { display:flex; justify-content:space-between; align-items:center; gap:.4rem; flex-wrap:wrap; padding:.58rem; }
+.candidate figcaption a { color:var(--olive); text-underline-offset:.15em; }
+.candidate figcaption button { font-size:.82rem; }
+.crop { position:relative; width:100%; min-width:0; aspect-ratio:var(--ratio); background:#eee5d8; overflow:hidden; isolation:isolate; }
+.crop img { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--position,50% 50%); }
+.crop.failed::after { content:"来源预览暂不可用"; display:grid; place-items:center; position:absolute; inset:0; color:var(--muted); background:#eee5d8; }
+.crop-wording { position:absolute; inset:auto auto .55rem .55rem; max-width:95%; color:white; text-shadow:0 1px 3px #201a16b3; }
+.crop-wording strong { display:block; font:600 clamp(1.05rem,3vw,2rem)/1.04 var(--serif); }
+.crop-wording span { font-size:clamp(.65rem,1.3vw,.86rem); }
+.crop:not(.hero-crop)::before { content:""; position:absolute; inset:50% 0 0; z-index:-1; background:linear-gradient(0deg,#302416ad,transparent); }
+.crop.hero-crop::before { content:""; position:absolute; inset:0 auto 0 0; width:72%; z-index:-1; background:linear-gradient(90deg,#faf0e6df 3%,#f6e8d2a9 43%,transparent); }
+.hero-crop .crop-wording { inset:25% auto auto 5%; color:var(--ink); text-shadow:none; }
+.hero-crop .crop-wording strong { font-style:italic; font-weight:500; font-size:clamp(1.55rem,3.4vw,3.3rem); letter-spacing:-.045em; }
+.hero-crop .crop-wording span { display:block; margin-top:.3rem; font-family:var(--serif); font-style:italic; }
+.layout-shell { margin:1.45rem auto; border:1px solid var(--line); background:#fffaf1; padding:.8rem; border-radius:13px; }
+.layout-head { margin:.35rem 0 .7rem; color:var(--muted); }
+.layout-crops { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:.5rem; }
+.layout-crops .crop { grid-column:span 3; border-radius:10px; }
+.layout-crops .crop:first-child { grid-column:1/-1; }
+.layout-crops .crop:nth-child(n+6) { grid-column:span 4; }
+.layout-crops .crop:nth-child(n+9) { grid-column:span 6; }
+[data-mode=mobile] .layout-shell { max-width:430px; }
+[data-mode=mobile] .layout-crops .crop:not(:first-child) { grid-column:span 6; }
+@media (max-width:570px) {
+  .candidate-grid { grid-template-columns:1fr; }
+  .layout-crops .crop:not(:first-child) { grid-column:span 6; }
+}
+.crop { container-type:inline-size; }
+.crop-wording strong { font-size:clamp(1.05rem,8.5cqw,2rem); }
+.crop-wording span { font-size:clamp(.63rem,3.7cqw,.86rem); }
+.hero-crop .crop-wording strong { font-size:clamp(1.25rem,8.7cqw,4rem); }
+.hero-crop .crop-wording span { font-size:clamp(.63rem,3.6cqw,1.15rem); }
+.hero-crop .crop-wording { inset:21% auto auto 6%; }
+.crop:not(.hero-crop)::before { inset:57% 0 0; background:linear-gradient(0deg,#342820b3,transparent 95%); }
+.review-nav { margin-top: .8rem; }
+.review-nav a, .project a { color:var(--olive); text-underline-offset:.15em; }
+.journey-review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-top:.7rem; }
+.journey-photos-preview { display:grid; grid-template-columns:1fr 62px; gap:.4rem; padding:.4rem; align-items:end; }
+.journey-large,.journey-tile { overflow:hidden; position:relative; background:#eee5d8; border-radius:8px; }
+.journey-photos-preview img { width:100%; height:100%; display:block; object-fit:cover; }
+.journey-large { height:clamp(155px,23vw,242px); }
+.journey-large img { object-fit:contain; }
+.journey-tile { aspect-ratio:1.08; }
+.journey-photos-preview .failed::after { position:absolute; inset:0; display:grid; place-items:center; content:"预览暂不可用"; background:#eee5d8; color:var(--muted); font-size:.7rem; }
+@media (max-width:800px) {
+  .journey-review-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:510px) {
+  .journey-review-grid { grid-template-columns:1fr; }
+}
+.crop.feature-crop::before { inset:0 auto 0 0; width:74%; background:linear-gradient(90deg,#faf3e9ed 3%,#f3e8d8cc 51%,transparent); }
+.feature-crop .crop-wording { max-width:66%; color:var(--ink); inset:auto auto .65rem .65rem; text-shadow:none; }
+.feature-crop .crop-wording strong { font-size:clamp(1rem,7.6cqw,1.65rem); }
+.feature-crop .crop-wording span { font-size:clamp(.59rem,3.1cqw,.8rem); line-height:1.12; }

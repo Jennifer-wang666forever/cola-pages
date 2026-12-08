@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ef">
+  <title>Mental Scene Library</title>
+  <link rel="stylesheet" href="library.css?v=4">
+  <script src="catalog.js?v=2" defer></script>
+  <script src="journey-photos.js?v=2" defer></script>
+  <script src="homepage-photos.js" defer></script>
+  <script src="library.js?v=4" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="header-inner" aria-label="Main">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">❧</span> Mental Scene Library</a>
+      <div class="nav-links">
+        <a href="#journey">My Journey</a>
+        <a class="archive-link" href="#archive" aria-label="Learning archive and settings" title="Learning archive and settings">⚙</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main"></main>
+  <footer class="site-footer"><span class="brand-mark" aria-hidden="true">❧</span> Mental Scene Library</footer>
+  <input id="restore-file" type="file" accept="application/json,.json" hidden>
+  <audio id="player" preload="none"></audio>
+</body>
+</html>

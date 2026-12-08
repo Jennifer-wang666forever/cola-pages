@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mental Scene Library · 图片审美审核</title>
+<link rel="stylesheet" href="review.css?v=2">
+<script src="candidates.js?v=2" defer></script>
+<script src="review.js?v=2" defer></script>
+</head>
+<body>
+<header class="review-header">
+  <div class="review-shell">
+    <p class="project">Mental Scene Library</p>
+    <h1>首页图片审美审核</h1>
+    <p class="intro">按首页实际比例看图。每一处可选一张，也可以留空。选图只记录在这块审核板上。</p>
+    <p class="review-nav"><a href="journey.html">看 My Journey 首批影像审核</a></p>
+    <div class="review-controls">
+      <div class="view-options" role="group" aria-label="裁切比例">
+        <button type="button" data-mode="desktop" aria-pressed="true">桌面裁切</button>
+        <button type="button" data-mode="mobile" aria-pressed="false">手机裁切</button>
+      </div>
+      <button type="button" id="show-layout">看整套搭配</button>
+      <button type="button" id="copy-selection">复制选图清单</button>
+      <output id="selection-status" role="status"></output>
+    </div>
+  </div>
+</header>
+<main class="review-shell">
+  <div id="layout" hidden></div>
+  <div id="board"></div>
+</main>
+</body>
+</html>

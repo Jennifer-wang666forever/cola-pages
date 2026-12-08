@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>My Journey · 首批影像审核</title>
+<link rel="stylesheet" href="review.css?v=2">
+<script src="journey-candidates.js?v=2" defer></script>
+<script src="journey-review.js?v=2" defer></script>
+</head>
+<body>
+<header class="review-header">
+  <div class="review-shell">
+    <p class="project"><a href="./">← 首页图片审核</a></p>
+    <h1>My Journey 首批影像审核</h1>
+    <p class="intro">每张图同时看大图和日历缩略图。按画面、裁切和出处确认，入选后再安排影像集与解锁顺序。</p>
+    <div class="review-controls">
+      <button type="button" id="copy-journey">复制入选编号</button>
+      <output id="journey-status" role="status"></output>
+    </div>
+  </div>
+</header>
+<main class="review-shell" id="journey-board"></main>
+</body>
+</html>

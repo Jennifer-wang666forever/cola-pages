@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mental Scene Library · Listen</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="audio-sources.js" defer></script>
+  <script src="review-data.js" defer></script>
+  <script src="listen.js" defer></script>
+</head>
+<body class="listen-page">
+  <main class="listen" aria-label="Scene cards">
+    <figure class="scene listen-card">
+      <img id="listen-photo" width="864" height="648" alt="">
+      <figcaption>
+        <p class="sentence" id="listen-sentence" aria-live="polite"></p>
+        <div class="listen-context" id="listen-context" hidden>
+          <p id="listen-context-en" lang="en-GB"></p>
+          <p id="listen-context-zh" lang="zh-Hans"></p>
+          <section class="listen-usage" id="listen-usage" aria-labelledby="listen-usage-title" hidden>
+            <h2 id="listen-usage-title">When to say it</h2>
+            <p id="listen-usage-en" lang="en-GB"></p>
+            <p id="listen-usage-zh" lang="zh-Hans"></p>
+          </section>
+        </div>
+      </figcaption>
+    </figure>
+    <nav class="listen-controls" aria-label="Card controls">
+      <button id="listen-previous" type="button" disabled>Previous</button>
+      <button id="listen-play" type="button">Play</button>
+      <button id="listen-next" type="button">Next</button>
+      <button id="listen-context-toggle" type="button" aria-expanded="false" aria-controls="listen-context">Context</button>
+    </nav>
+    <p class="listen-position" id="listen-position" aria-live="polite"></p>
+    <p class="listen-error" id="listen-error" role="status" hidden></p>
+    <audio id="listen-audio" preload="auto"></audio>
+  </main>
+</body>
+</html>

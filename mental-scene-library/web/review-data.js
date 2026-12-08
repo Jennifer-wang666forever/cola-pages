@@ -1,0 +1,148 @@
+"use strict";
+
+const reviewCards = [
+  {
+    id: "027",
+    audio: "../audio/027-elevenlabs-christopher.mp3",
+    photo: "../previews/027-restless-single.webp",
+    sentence: "She's so restless she can't sit still.",
+    context: "She sat down to read, but after a page or two she put the book down. Now she's perched on the edge of the sofa, bouncing her foot.",
+    contextZh: "她坐下来想看会儿书，看了一两页就把书放下了。现在她坐在沙发边上，一只脚抖个不停。",
+    usage: {
+      en: "Say someone is restless when they can't settle and keep wanting to move or do something else.",
+      zh: "一个人静不下来，总想动一动或换点事情做，就可以说他 feels restless。",
+    },
+  },
+  {
+    id: "038",
+    audio: "../audio/038-elevenlabs-christopher.mp3",
+    photo: "../previews/038-lonely-single.webp",
+    sentence: "I feel lonely tonight.",
+    context: "I've just moved into a new flat. While eating dinner on my own, I picked up an old photo of a night when all my friends came round.",
+    contextZh: "我刚搬进新家。一个人吃晚饭时，我拿起一张旧照片，那天朋友们都来家里聚餐了。",
+    usage: {
+      en: "Say you feel lonely when you miss having someone to talk to or spend time with.",
+      zh: "当你想有人说说话、陪你待一会儿，心里觉得孤单时，可以说 I feel lonely。",
+    },
+  },
+  {
+    id: "044",
+    photo: "../previews/044-catch-up-over-coffee-single.webp",
+    sentence: "We caught up over coffee.",
+    audio: "../audio/044-elevenlabs-christopher.mp3",
+    context: "We hadn't seen each other since last summer. We met for coffee, and she told me about her new job. I told her I'd moved house.",
+    contextZh: "从去年夏天起，我们就没见过面了。这次约出来喝咖啡，她跟我聊了她的新工作，我也告诉她我搬家了。",
+    usage: {
+      en: "Say you caught up when you spent time sharing news about each other's lives. Even if you saw each other last week, you can catch up on things you didn't get to talk about then.",
+      zh: "坐下来聊了聊彼此的近况，就可以说 we caught up。哪怕上周刚见过，只要这次聊到了之前没来得及说的近况，也可以这么说。",
+    },
+  },
+  {
+    id: "085",
+    photo: "../previews/085-stretch-my-legs-single.webp",
+    sentence: "I stopped to stretch my legs.",
+    audio: "../audio/085-elevenlabs-christopher.mp3",
+    context: "We'd been in the car for hours, and my legs were getting stiff. We pulled into a service station, and I went for a short walk while my friend stayed in the car.",
+    contextZh: "我们在车里坐了好几个小时，我的腿都快坐僵了。到了服务区，我下车走了几步，朋友留在车里。",
+    usage: {
+      en: "Say you need to stretch your legs when you've been sitting for a while and want to get up and walk around a bit.",
+      zh: "坐久了，想起身走两步、活动活动时，可以说 I need to stretch my legs。",
+    },
+  },
+  {
+    id: "097",
+    audio: "../audio/097-elevenlabs-christopher.mp3",
+    photo: "../previews/097-doomscroll-single.webp",
+    sentence: "I was doomscrolling in bed.",
+    context: "I'd turned the light off and meant to go straight to sleep. Then I opened my news feed and kept scrolling from one upsetting story to the next.",
+    contextZh: "我本来关了灯就打算睡觉。后来点开了新闻，一条接一条地刷着那些让人心里不舒服的消息。",
+    usage: {
+      en: "Use doomscroll when you keep scrolling through bad news or upsetting posts and find it hard to stop.",
+      zh: "一直刷坏消息或令人不安的帖子，越刷越停不下来，就可以用 doomscroll。",
+    },
+  },
+  {
+    id: "025",
+    audio: "../audio/025-elevenlabs-christopher.mp3",
+    photo: "../previews/review/025-simmer.webp",
+    sentence: "Let it simmer for a bit.",
+    context: "The soup had come to the boil, so I turned the heat down. Only a few little bubbles were breaking at the edge of the pan.",
+    contextZh: "汤煮开后，我把火调小了。现在只有锅边还冒着几颗小泡。",
+    usage: {
+      en: "Say let it simmer when you want liquid or sauce to cook gently over a low heat, with a few small bubbles.",
+      zh: "想让汤或酱汁用小火慢慢煮，保持微微冒泡，可以说 let it simmer。",
+    },
+  },
+  {
+    id: "062",
+    audio: "../audio/062-elevenlabs-christopher.mp3",
+    photo: "../previews/review/062-revise-for-an-exam.webp",
+    sentence: "I'm revising for my exam.",
+    context: "My exam is on Friday. I'm working through a practice paper and checking the topics I got wrong.",
+    contextZh: "我周五考试。现在正在做一套模拟题，把答错的知识点再过一遍。",
+    usage: {
+      en: "In British English, say revise for an exam when you go over material you've already learnt to prepare for a test.",
+      zh: "英式英语里，为考试回顾已经学过的内容，可以说 revise for an exam。",
+    },
+  },
+  {
+    id: "077",
+    audio: "../audio/077-elevenlabs-christopher.mp3",
+    photo: "../previews/review/077-sneeze.webp",
+    sentence: "I think I'm about to sneeze.",
+    context: "My nose suddenly started to tickle. I grabbed a tissue and held it up just in time.",
+    contextZh: "我的鼻子突然发痒。我赶紧抽了张纸巾，刚好来得及举到鼻子前。",
+    usage: {
+      en: "Say I'm about to sneeze when you feel a sneeze coming and expect it any second.",
+      zh: "鼻子一痒，感觉喷嚏马上就要打出来时，可以说 I'm about to sneeze。",
+    },
+  },
+  {
+    id: "078",
+    audio: "../audio/078-elevenlabs-christopher.mp3",
+    photo: "../previews/review/078-cough.webp",
+    sentence: "I've got a cough.",
+    context: "I've been coughing on and off all morning. I stopped to get a glass of water, then started coughing again.",
+    contextZh: "我一上午都在断断续续地咳嗽。停下来倒了杯水，没过一会儿又咳了起来。",
+    usage: {
+      en: "Say I've got a cough when coughing is a symptom that keeps bothering you.",
+      zh: "如果这会儿总是咳嗽，想告诉别人自己有这个症状，可以说 I've got a cough。",
+    },
+  },
+  {
+    id: "090",
+    audio: "../audio/090-elevenlabs-christopher.mp3",
+    photo: "../previews/review/090-unplug.webp",
+    sentence: "I'll unplug the charger.",
+    context: "My phone was charged and I was about to leave. I reached down and pulled the charger out of the wall socket.",
+    contextZh: "手机已经充好电，我也准备出门了。我伸手把充电器从墙上的插座拔了下来。",
+    usage: {
+      en: "Say unplug the charger when you want to disconnect it by pulling its plug out of the socket.",
+      zh: "要把充电器的插头从插座拔下来时，可以说 unplug the charger。",
+    },
+  },
+  {
+    id: "092",
+    audio: "../audio/092-elevenlabs-christopher.mp3",
+    photo: "../previews/review/092-screenshot.webp",
+    sentence: "I'll take a screenshot.",
+    context: "My friend sent me directions. I brought up the map on my phone and captured it so I could look at it later.",
+    contextZh: "朋友发了路线给我。我在手机上打开地图，把屏幕截了下来，方便之后再看。",
+    usage: {
+      en: "Say take a screenshot when you want to save an image of what's currently on your screen.",
+      zh: "想把屏幕此刻显示的内容保存成一张图时，可以说 take a screenshot。",
+    },
+  },
+  {
+    id: "098",
+    audio: "../audio/098-elevenlabs-christopher.mp3",
+    photo: "../previews/review/098-swipe-left.webp",
+    sentence: "Swipe left to see the next photo.",
+    context: "We were looking through holiday photos on my phone. I showed my friend how to move to the next one by sliding a finger to the left across the screen.",
+    contextZh: "我们在手机上翻看旅行照片。我给朋友演示，用手指在屏幕上往左滑，就能看到下一张。",
+    usage: {
+      en: "Say swipe left when you want someone to slide their finger left across a touchscreen.",
+      zh: "想让对方用手指在触屏上往左滑时，可以说 swipe left。",
+    },
+  },
+];

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101214">
+  <title>Mental Scene Library</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="audio-sources.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="library">
+    <header class="masthead">
+      <h1>Mental Scene <em>Library</em></h1>
+      <div class="toolbar">
+        <label class="control">
+          <span>Search</span>
+          <input id="search" type="search" placeholder="Find a word or phrase" autocomplete="off">
+        </label>
+        <label class="control">
+          <span>Scene</span>
+          <select id="scene">
+            <option value="">All scenes</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <p class="result-count" id="result-count" role="status"></p>
+    <div class="grid" id="grid"></div>
+    <button type="button" id="more" class="more" hidden>Show more</button>
+    <noscript>This browser needs JavaScript to open the card collection.</noscript>
+  </main>
+  <dialog id="viewer" aria-label="Enlarged scene">
+    <div class="view">
+      <div class="view-controls">
+        <button type="button" id="previous" aria-label="Previous card">←</button>
+        <button type="button" id="next" aria-label="Next card">→</button>
+        <button type="button" id="close" autofocus aria-label="Close scene">×</button>
+      </div>
+      <figure class="scene expanded">
+        <img id="large-photo" width="864" height="648" alt="">
+        <figcaption id="large-sentence" lang="en-GB"></figcaption>
+      </figure>
+      <div class="pronunciation" id="pronunciation" hidden>
+        <span id="pronunciation-label">British English</span>
+        <audio id="scene-audio" controls preload="none" aria-labelledby="pronunciation-label"></audio>
+      </div>
+      <a id="download" class="download" download>Save card PNG</a>
+    </div>
+  </dialog>
+</body>
+</html>
