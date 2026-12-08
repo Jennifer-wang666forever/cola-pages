@@ -233,11 +233,13 @@ select { border: 1px solid var(--line); padding: .4rem; border-radius: 8px; back
   .home-hero::before { width: 90%; }
 }
 
-/* 小屏导航不溢出（2026-12-08 手机实测 "My Journey" 被切） */
+
 @media (max-width: 560px) {
-  .header-inner { padding: .55rem 13px; gap: .45rem; }
-  .brand { font-size: .94rem; gap: .35rem; }
-  .brand-mark { font-size: 1.55rem; }
-  .nav-links { font-size: .8rem; gap: .5rem; }
-  .archive-link { min-width: 31px; min-height: 31px; }
+  .header-inner { padding: .55rem 12px; gap: .35rem; }
+  .brand { min-width: 0; flex: 0 1 auto; overflow: hidden; white-space: nowrap; font-size: .92rem; }
+  .brand-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .brand-mark { font-size: 1.5rem; flex: 0 0 auto; }
+  .nav-links { flex: 0 0 auto; font-size: .8rem; gap: .45rem; }
+  .archive-link { min-width: 30px; min-height: 30px; }
+  .hide-sm { display: none; }
 }
